@@ -5,8 +5,7 @@ batches (see ../../REPORT.md r174 correction). CI is the compiler; iterations ar
 Human-complete proofs live in research docs; formal assembly happens here under CI audit.
 -/
 module
-public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
+public import Mathlib.Combinatorics.SimpleGraph.Girth
 
 namespace Erdos64R
 
