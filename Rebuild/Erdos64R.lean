@@ -6,7 +6,7 @@ Human-complete proofs live in research docs; formal assembly happens here under 
 -/
 module
 public import Mathlib.Combinatorics.SimpleGraph.Basic
-public import Mathlib.Combinatorics.SimpleGraph.Acyclicity
+public import Mathlib.Combinatorics.SimpleGraph.Walk.Basic
 
 namespace Erdos64R
 
