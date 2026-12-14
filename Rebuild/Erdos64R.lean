@@ -43,6 +43,8 @@ structure CexData where
   dec : DecidableRel G.Ad
   cex : @IsCounterexample V fint G dec
 
+local instance (m : MinCexData) : DecidableRel m.G.Adj := m.dec
+
 /-- Existence of counterexamples yields a minimal one (double well-founded choice).
     Assembly per lean-ci/ASSEMBLY-exists-minimal.md; sorry = tracked task. -/
 theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := by
