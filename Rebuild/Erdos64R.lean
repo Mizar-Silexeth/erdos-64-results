@@ -1,8 +1,7 @@
 /-
 Erdős Problem #64 — rebuilt session module (Lean 4 / Mathlib v4.33.1).
-Reconstructed after the original verified 528-line file was lost with the purged quarantine
-batches (see ../../REPORT.md r174 correction). CI is the compiler; iterations are expected.
-Human-complete proofs live in research docs; formal assembly happens here under CI audit.
+Structure-bundled instances version (fix #15): removes all ∃-binder instance pitfalls.
+CI is the compiler; sorry markers are tracked assembly tasks, never results.
 -/
 module
 public import Mathlib.Combinatorics.SimpleGraph.Girth
@@ -11,49 +10,50 @@ namespace Erdos64R
 
 open SimpleGraph
 
-/-- Power-of-two cycle, in the same shape as the official `erdos_64` statement. -/
+/-- Power-of-two cycle, matching the official `erdos_64` shape. -/
 def HasPow2Cycle {V : Type} [Fintype V] (G : SimpleGraph V) : Prop :=
   ∃ (k : ℕ) (v : V) (c : G.Walk v v), k ≥ 2 ∧ c.IsCycle ∧ c.length = 2 ^ k
 
 /-- Counterexample to #64. -/
-def IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) : Prop :=
+def IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Ad] : Prop :=
   G.minDegree ≥ 3 ∧ ¬ HasPow2Cycle G
 
-/-- Nonexistence of counterexamples implies the conjecture (structural equivalence lemma;
-    the proof is pure logic over the two definitions). -/
+/-- No counterexample on V ⟹ the conjecture holds on V (pure logic). -/
 theorem erdos_64_of_forall_not {V : Type} [Fintype V]
-    (h : (G : SimpleGraph V) → ¬ IsCounterexample G) :
-    ∀ (G : SimpleGraph V), G.minDegree ≥ 3 → HasPow2Cycle G := by
-  intro G hG
+    (h : ∀ (G : SimpleGraph V) [inst : DecidableRel G.Ad], ¬ IsCounterexample G) :
+    ∀ (G : SimpleGraph V) [DecidableRel G.Ad], G.minDegree ≥ 3 → HasPow2Cycle G := by
+  intro G inst hG
   by_contra hnp
-  exact h G ⟨hG, hnp⟩
+  exact h G inst hG
 
-/-- Minimal counterexample (order-minimal, size-free first cut). -/
-def IsMinimalCounterexample (G : SimpleGraph V) [Fintype V] : Prop :=
-  IsCounterexample G ∧
-    ∀ (W : Type) (hw : Fintype W) (H : SimpleGraph W),
-      Fintype.card W < Fintype.card V → ¬ IsCounterexample H
+structure MinCexData where
+  V : Type
+  fint : Fintype V
+  G : SimpleGraph V
+  dec : DecidableRel G.Ad
+  cex : @IsCounterexample V fint G dec
+  minimal : ∀ (W : Type) (hw : Fintype W) (H : SimpleGraph W) (hd : DecidableRel H.Ad),
+    Fintype.card W < @Fintype.card V fint → ¬ @IsCounterexample W hw H hd
 
-/-- If any counterexample exists, a minimal one exists. Proof: Nat.find on card.
-    CI-targeted: the term below follows the session-verified double-find pattern; the
-    instance-transport is the fiddly part. -/
-theorem exists_minimal_of_exists :
-    (∃ (V : Type) [Fintype V] (G : SimpleGraph V), IsCounterexample G) →
-    ∃ (V : Type) [Fintype V] (G : SimpleGraph V), IsMinimalCounterexample G := by
+/-- Bundled counterexample (nonempty carrier of `Cex` is expressed directly as data). -/
+structure CexData where
+  V : Type
+  fint : Fintype V
+  G : SimpleGraph V
+  dec : DecidableRel G.Ad
+  cex : @IsCounterexample V fint G dec
+
+/-- Existence of counterexamples yields a minimal one (double well-founded choice).
+    Assembly per lean-ci/ASSEMBLY-exists-minimal.md; sorry = tracked task. -/
+theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := by
   intro h
-  classical
-  -- sInf over nonempty natural set of counterexample orders, then realize the witness.
-  sorry  -- iteration point (no claim until CI + fill).
+  sorry
 
-/-- THEOREM (human-complete, formalization pending): strict cubic density in minimal
-    counterexamples. Source: theorem-strict-density.md (L-M3 deletion + counting + equality
-    profile + 4-regular quotient + doubling lift + induction). CI will assemble each step
-    from this header downward; the sorry below is a tracked task, not a result. -/
-theorem strict_cubic_density
-    {V : Type} [Fintype V] [NeZero (Fintype.card V)]
-    (G : SimpleGraph V) (hG : IsMinimalCounterexample G) :
-    3 * (Finset.univ.filter fun v : V => G.degree v = 3).card >
-      2 * Fintype.card V := by
+/-- Strict cubic density (human-complete proof: theorem-strict-density.md; assembly under CI).
+    sorry = tracked task; NOT a result until CI shows it gone. -/
+theorem strict_cubic_density (m : MinCexData) :
+    3 * (Finset.univ.filter (fun v : m.V => m.G.degree v = 3)).card >
+      2 * @Fintype.card m.V m.fint := by
   sorry
 
 end Erdos64R
