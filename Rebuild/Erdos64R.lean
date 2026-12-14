@@ -6,7 +6,6 @@ Human-complete proofs live in research docs; formal assembly happens here under 
 -/
 module
 public import Mathlib.Combinatorics.SimpleGraph.Girth
-public import Mathlib.Combinatorics.SimpleGraph.Degrees
 
 namespace Erdos64R
 
