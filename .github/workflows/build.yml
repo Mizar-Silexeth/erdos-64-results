@@ -8,6 +8,3 @@ jobs:
       - uses: leanprover/lean-action@v1
         with:
           use-mathlib-cache: "true"
-      - name: update cache fetch build
-        working-directory: lean-ci
-        run: lake update && lake exe cache get || true; lake build
