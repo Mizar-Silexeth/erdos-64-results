@@ -6,6 +6,7 @@ Human-complete proofs live in research docs; formal assembly happens here under 
 -/
 module
 public import Mathlib.Combinatorics.SimpleGraph.Girth
+public import Mathlib.Combinatorics.SimpleGraph.Degrees
 
 namespace Erdos64R
 
@@ -31,7 +32,7 @@ theorem erdos_64_of_forall_not {V : Type} [Fintype V]
 /-- Minimal counterexample (order-minimal, size-free first cut). -/
 def IsMinimalCounterexample (G : SimpleGraph V) [Fintype V] : Prop :=
   IsCounterexample G ∧
-    ∀ (W : Type) [Fintype W] (H : SimpleGraph W),
+    ∀ (W : Type) (hw : Fintype W) (H : SimpleGraph W),
       Fintype.card W < Fintype.card V → ¬ IsCounterexample H
 
 /-- If any counterexample exists, a minimal one exists. Proof: Nat.find on card.
