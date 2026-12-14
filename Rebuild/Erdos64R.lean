@@ -24,7 +24,7 @@ theorem erdos_64_of_forall_not {V : Type} [Fintype V]
     ∀ (G : SimpleGraph V) [DecidableRel G.Adj], G.minDegree ≥ 3 → HasPow2Cycle G := by
   intro G inst hG
   by_contra hnp
-  exact h G inst hG
+  exact h G inst ⟨hG, hnp⟩
 
 structure MinCexData where
   V : Type
