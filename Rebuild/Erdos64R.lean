@@ -22,17 +22,17 @@ def IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.
 theorem erdos_64_of_forall_not {V : Type} [Fintype V]
     (h : ∀ (G : SimpleGraph V) [inst : DecidableRel G.Adj], ¬ IsCounterexample G) :
     ∀ (G : SimpleGraph V) [DecidableRel G.Adj], G.minDegree ≥ 3 → HasPow2Cycle G := by
-  intro G inst hG
+  intro G hG
   by_contra hnp
-  exact h G inst ⟨hG, hnp⟩
+  exact h G ⟨hG, hnp⟩
 
 structure MinCexData where
   V : Type
   fint : Fintype V
   G : SimpleGraph V
-  dec : DecidableRel G.Ad
+  dec : DecidableRel G.Adj
   cex : @IsCounterexample V fint G dec
-  minimal : ∀ (W : Type) (hw : Fintype W) (H : SimpleGraph W) (hd : DecidableRel H.Ad),
+  minimal : ∀ (W : Type) (hw : Fintype W) (H : SimpleGraph W) (hd : DecidableRel H.Adj),
     Fintype.card W < @Fintype.card V fint → ¬ @IsCounterexample W hw H hd
 
 /-- Bundled counterexample (nonempty carrier of `Cex` is expressed directly as data). -/
@@ -40,7 +40,7 @@ structure CexData where
   V : Type
   fint : Fintype V
   G : SimpleGraph V
-  dec : DecidableRel G.Ad
+  dec : DecidableRel G.Adj
   cex : @IsCounterexample V fint G dec
 
 local instance (m : MinCexData) : DecidableRel m.G.Adj := m.dec
