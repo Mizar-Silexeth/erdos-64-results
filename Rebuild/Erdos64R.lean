@@ -50,7 +50,17 @@ local instance (m : MinCexData) : DecidableRel m.G.Adj := m.dec
     Assembly per lean-ci/ASSEMBLY-exists-minimal.md; sorry = tracked task. -/
 theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := by
   intro h
-  sorry
+  classical
+  obtain ⟨c⟩ := h
+  let P : ℕ → Prop := fun n => ∃ d : CexData, @Fintype.card d.V d.fint = n
+  have hP : ∃ n, P n := ⟨_, c, rfl⟩
+  obtain ⟨w, hw⟩ := Nat.find_spec hP
+  rw [P] at hw
+  obtain ⟨m, hm⟩ := hw
+  refine ⟨⟨m.V, m.fint, m.G, m.dec, m.cex, ?_⟩⟩
+  intro W hw' H hd hlt hW
+  rw [← hm] at hlt
+  exact Nat.find_min hP ⟨⟨W, hw', H, hd, hW⟩, rfl⟩ hlt
 
 /-- Strict cubic density (human-complete proof: theorem-strict-density.md; assembly under CI).
     sorry = tracked task; NOT a result until CI shows it gone. -/
