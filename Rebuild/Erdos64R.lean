@@ -15,7 +15,7 @@ def HasPow2Cycle {V : Type} [Fintype V] (G : SimpleGraph V) : Prop :=
   ∃ (k : ℕ) (v : V) (c : G.Walk v v), k ≥ 2 ∧ c.IsCycle ∧ c.length = 2 ^ k
 
 /-- Counterexample to #64. -/
-def IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
+abbrev IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   G.minDegree ≥ 3 ∧ ¬ HasPow2Cycle G
 
 /-- No counterexample on V ⟹ the conjecture holds on V (pure logic). -/
@@ -43,6 +43,7 @@ structure CexData where
   dec : DecidableRel G.Adj
   cex : @IsCounterexample V fint G dec
 
+local instance (m : MinCexData) : Fintype m.V := m.fint
 local instance (m : MinCexData) : DecidableRel m.G.Adj := m.dec
 
 /-- Existence of counterexamples yields a minimal one (double well-founded choice).
