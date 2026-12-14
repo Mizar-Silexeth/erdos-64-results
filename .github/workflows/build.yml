@@ -3,10 +3,13 @@ on: [push, workflow_dispatch]
 jobs:
   lake:
     runs-on: ubuntu-latest
-    container:
-      image: ghcr.io/leanprover/lean4:v4.33.1
     steps:
       - uses: actions/checkout@v4
+      - name: install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
       - name: update
         run: lake update
       - name: cache
