@@ -22,9 +22,9 @@ abbrev IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel
 theorem erdos_64_of_forall_not {V : Type} [Fintype V]
     (h : ∀ (G : SimpleGraph V) [inst : DecidableRel G.Adj], ¬ IsCounterexample G) :
     ∀ (G : SimpleGraph V) [DecidableRel G.Adj], G.minDegree ≥ 3 → HasPow2Cycle G := by
-  intro G hG
+  intro G inst hG
   by_contra hnp
-  exact h G ⟨hG, hnp⟩
+  exact @h G inst ⟨hG, hnp⟩
 
 structure MinCexData where
   V : Type
