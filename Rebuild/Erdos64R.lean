@@ -46,16 +46,18 @@ structure CexData where
 local instance (m : MinCexData) : Fintype m.V := m.fint
 local instance (m : MinCexData) : DecidableRel m.G.Adj := m.dec
 
+/-- Card predicate of bundled counterexamples. -/
+def CexCard (n : ℕ) : Prop := ∃ d : CexData, @Fintype.card d.V d.fint = n
+
 /-- Existence of counterexamples yields a minimal one (double well-founded choice).
     Assembly per lean-ci/ASSEMBLY-exists-minimal.md; sorry = tracked task. -/
 theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := by
   intro h
   classical
   obtain ⟨c⟩ := h
-  let P : ℕ → Prop := fun n => ∃ d : CexData, @Fintype.card d.V d.fint = n
-  have hP : ∃ n, P n := ⟨_, c, rfl⟩
+  have hP : ∃ n, CexCard n := ⟨_, c, rfl⟩
   obtain ⟨w, hw⟩ := Nat.find_spec hP
-  rw [P] at hw
+  rw [CexCard] at hw
   obtain ⟨m, hm⟩ := hw
   refine ⟨⟨m.V, m.fint, m.G, m.dec, m.cex, ?_⟩⟩
   intro W hw' H hd hlt hW
