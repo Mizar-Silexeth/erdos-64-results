@@ -15,13 +15,13 @@ def HasPow2Cycle {V : Type} [Fintype V] (G : SimpleGraph V) : Prop :=
   ∃ (k : ℕ) (v : V) (c : G.Walk v v), k ≥ 2 ∧ c.IsCycle ∧ c.length = 2 ^ k
 
 /-- Counterexample to #64. -/
-def IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Ad] : Prop :=
+def IsCounterexample {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   G.minDegree ≥ 3 ∧ ¬ HasPow2Cycle G
 
 /-- No counterexample on V ⟹ the conjecture holds on V (pure logic). -/
 theorem erdos_64_of_forall_not {V : Type} [Fintype V]
-    (h : ∀ (G : SimpleGraph V) [inst : DecidableRel G.Ad], ¬ IsCounterexample G) :
-    ∀ (G : SimpleGraph V) [DecidableRel G.Ad], G.minDegree ≥ 3 → HasPow2Cycle G := by
+    (h : ∀ (G : SimpleGraph V) [inst : DecidableRel G.Adj], ¬ IsCounterexample G) :
+    ∀ (G : SimpleGraph V) [DecidableRel G.Adj], G.minDegree ≥ 3 → HasPow2Cycle G := by
   intro G inst hG
   by_contra hnp
   exact h G inst hG
