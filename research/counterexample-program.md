@@ -209,3 +209,12 @@ IMPLICATIONS:
    ≤13-cycle CAN exist as pure-W component only when glued via OTHER cycles' hubs —
    bounded consequence, refining the hunt bands further.
  * ω(L)≈⌈L/4⌉−1: matches the 3-separated + no-6 packing asymptotics; exact table given.
+### r500: 4x9 (one-per-cycle hubs, deg4): 300 permutation trials, 0 survivors.
+### r501: 4x10 (pairs on allowed dist) 2000 trials, 0 survivors.
+### r502: 2x14 allowed-distance perfect-matching bridges: 4000 trials, 0 survivors. Cumulative 45k+.
+### r503: C15 admits 4+4+4+3 partitions; 2x15 all 24 bridge assignments die at 4/8/16.
+### r505: 2x16 exact 8 partitions x24 bridges all die. Multi-cycle tally now ~6.5k configs, 0 survivors.
+
+### RULE R (bridge rule, r506-507): for hub-bridges, pair distances must avoid x with
+x+2 OR (L−x)+2 ∈ {4,8,16}. Partition existence: NONE for L=17,18,19; exists for L=20.
+### r507: 2x20 under rule-R all dead (8 parts x60 perms). Rule-R zone tally: L=14..20 bridges 0 survivors; 17/18/19 no partition at all.
