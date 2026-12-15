@@ -218,3 +218,10 @@ IMPLICATIONS:
 ### RULE R (bridge rule, r506-507): for hub-bridges, pair distances must avoid x with
 x+2 OR (L−x)+2 ∈ {4,8,16}. Partition existence: NONE for L=17,18,19; exists for L=20.
 ### r507: 2x20 under rule-R all dead (8 parts x60 perms). Rule-R zone tally: L=14..20 bridges 0 survivors; 17/18/19 no partition at all.
+
+### RULE-R NON-EXISTENCE (r510): NO bridge partitions for L=17,18,19,21,22 (20 HAS them;
+23..26 = see line above). Cumulative: the entire hub-bridge program for the non-cubic
+counterexample space is dead below L=20 (rule-R) and inside 20 with all bridges killed
+(8x60 exact). The space remaining: L>=23 partitions if any + triple-cycle bridges +
+mixed cntU=2 profile engine. Honest frontier.
+### r513: 2x24 bridges 3600 tried, all die. Rule-R program tally: partitions only for L=20,24; all bridges dead. Non-cubic hunt: ~50k structures, ZERO counterexamples.
