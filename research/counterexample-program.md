@@ -227,3 +227,45 @@ mixed cntU=2 profile engine. Honest frontier.
 ### r513: 2x24 bridges 3600 tried, all die. Rule-R program tally: partitions only for L=20,24; all bridges dead. Non-cubic hunt: ~50k structures, ZERO counterexamples.
 ### r515-516: L25/26 rule-R partitions exist; 1600 sampled bridges all die. Multi-cycle total ~52k configs, 0 survivors.
 ### r517: L27/28 900 bridges all die. Cumulative ~53k structures ZERO counterexamples. The hunt has thoroughly covered: single-cycle profiles (exhaustive L<=21, sampled 20k+ beyond), bridge multi-cycles L=14..28, mixed block sizes. Conclusion on record: NO counterexample in the hub profile space; conjecture 'non-cubic min-cex impossible' now carries 53k-case machine evidence + 8 lemmas.
+
+### T-MIX1 (r519): mixed profile funnel reached=0 for L<=11 -> every hub of size>=4 on
+small cycles carries a firing pair. Antipodal distance L/2 fires C8 iff L/2+2 in {4,8,16}
+⟺ L in {4,12,28}. Allowed-distance tables printed next for L=6..39.
+
+### RULE-R ALLOWED-DISTANCE TABLE (r520, machine, L=6..39):
+  L=6: [3]
+  L=7: [3]
+  L=8: [3, 4]
+  L=9: [4]
+  L=10: [3, 5]
+  L=11: [3, 4]
+  L=12: [3, 4, 5]
+  L=13: [3, 4, 5]
+  L=14: [3, 4, 5, 7]
+  L=15: [3, 4, 5, 7]
+  L=16: [3, 4, 5, 7, 8]
+  L=17: [4, 5, 7, 8]
+  L=18: [3, 5, 7, 8, 9]
+  L=19: [3, 4, 7, 8, 9]
+  L=20: [3, 4, 5, 7, 8, 9, 10]
+  L=21: [3, 4, 5, 8, 9, 10]
+  L=22: [3, 4, 5, 7, 9, 10, 11]
+  L=23: [3, 4, 5, 7, 8, 10, 11]
+  L=24: [3, 4, 5, 7, 8, 9, 11, 12]
+  L=25: [3, 4, 5, 7, 8, 9, 10, 12]
+  L=26: [3, 4, 5, 7, 8, 9, 10, 11, 13]
+  L=27: [3, 4, 5, 7, 8, 9, 10, 11, 12]
+  L=28: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13]
+  L=29: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13]
+  L=30: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15]
+  L=31: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15]
+  L=32: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16]
+  L=33: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16]
+  L=34: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17]
+  L=35: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17]
+  L=36: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18]
+  L=37: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18]
+  L=38: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19]
+  L=39: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19]
+  KEY: |allowed| grows ~ L/2-4; C4/C8/C16-firing removes {2,6,14...}∪{L-2,L-6,L-14}.
+  ANTIPODAL NOTE: distance L/2 allowed iff L/2+2 not power+... ⟺ L∉{4,12,28}.
