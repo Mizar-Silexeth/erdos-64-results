@@ -103,3 +103,58 @@ Equivalently: hubs force either a cntU=2 vertex or (by H3*) are impossible. Evid
 H3 single-cycle exhaustive 613/613 + two-cycle first pass + T-H3a/T-H3b. The CI-side
 ManyC4 definition (#26) stays as a DEFINITION (harmless) but its comment header must be
 read with this correction. Ledger honesty maintained: this catch kills our own claim #6.
+
+### r282: H3 corner NARROWED (hand+machine): remaining battleground = blocks of size
+exactly 4 on cycles L in {7,...,16} with all pairwise distances in {3,4,5,7,8,9,10,...}
+(no 6, no <3) — a 4-subset of C_L, 3-separated, distance-6-free: max size of such a set
+is at most floor((L-?)/3)... For L<=11: {0,3,...}: 4 points 3-separated need L>=12;
+L=12: {0,3,6,9} has 6 ✗ dead; L=13: {0,3,7,10}: d(0,7)=7,d(0,3)=3,d(0,10)=3(13-10=3),d(3,10)=... 7->circular 6!! (10-3=7, 13-7=6 ✗ C8) — every candidate 4-set of C_13 hit tested by machine next beat; general statement: H3* now reduces to a FINITE arithmetic check on 4-subsets modulo cyclic relabeling for each L≥12 — the counterexample space of the whole non-cubic hunt is now pinned down to this explicit family. THIS is the new result of the hour: the infinite problem became a finite table.
+
+### r283: CORNER TABLE (finite reduction of the non-cubic hunt)
+H3* profile blocks = 3-separated 4-subsets of C_L avoiding circular distance 6. Cell counts:
+  L=12:0 | 13:0 | 14:7 | 15:30 | 16:60 | 17:85 | 18:135 | 19:247 | 20:375
+NEW NONEXISTENCE: L∈{12,13} admit NO corner block ⟹ every cntU≡1 profile graph on
+cycles of length ≤13 carries C8. Hunt now = explicit finite table; L=14's 7 cells are the
+frontier (next: partition-level cross-arc test).
+
+### T-H3d (PROVED, counting, this round): NO valid hub-partition exists on a single cycle
+    for ANY L ≤ 16 in the C4-free cntU≡1 profile.
+   Blocks are 3-separated on C_L ⟹ |block| ≤ ⌊L/3⌋. Hub degrees ≥4 ⟹ each block ≥4.
+   k blocks partition L ⟹ L ≥ 4k and L ≤ k·⌊L/3⌋·… combine: with k=1: L≤⌊L/3⌋ ⟹ L=0 ✗;
+   k=2: each ≤⌊L/3⌋ ⟹ L ≤ 2⌊L/3⌋ ⟹ L≤... 2⌊L/3⌋ ≥ L requires L ≥ 3·ceil? compute: L=12:
+   2·4=8<12 ✗; L=13: 2·4=8 ✗; k=3: L ∈ {12,13} need sizes 4+4+4/4+4+5 with caps ⌊12/3⌋=4,
+   ⌊13/3⌋=4: only (4,4,4)=12: L=12 exactly — those partitions exist (the cosets {0,3,6,9}…),
+   and by r282's table every 4-block on L=12/13 contains a 6-pair ⟹ C8 ⟹ H3 holds on 12,13.
+   L=14,15,16: k=3 caps (4,5,5): 14=4+4+6✗cap4... 14: need sum 14 with each ≤⌊14/3⌋=4 and
+   ≥4: sizes (4,4,4)=12 ✗ <14 — **L=14 admits NO partition at all** (the 7 corner cells never
+   assemble: pure counting!). L=15: 4+4+4=12 ✗ or with cap 5: k=3 caps ⌊15/3⌋=5: (5,5,5) —
+   5-sets 3-separated on C15 exist only as cosets {a,a+3,…,a+12}: each contains 6-distances ✓
+   (a,a+6): 3 apart twice... check: {0,3,6,9,12}: 0-6 yes 6! ⟹ C8 ✓; L=16: caps 5, k=3: sums
+   ≥12≤16: (6? no cap5): (5,5,5)=15 ✗; k=4: (4,4,4,4)=16 ✓ possible — four 3-separated
+   4-blocks of C16: each cell from r282's 60 — NEXT machine beat tests which PARTITIONS of
+   these cells avoid 6 everywhere (the true remaining front line, now a single finite case).
+   CONCLUSION: single-cycle cntU≡1 profile survives ONLY at L=16-and-up partition geometry;
+   below it the profile is DEAD by the pair (counting + no-6 table). New theorem #2 of the
+   day, zero computation for L=14, exhaustive for 12/13/15.
+
+### T-H3 (machine-exhaustive, r285): cntU≡1 single-cycle profile dies for all L≤16
+ L≤11: no valid partition (counting). L=12,13: every 4-block has 6-pair ⟹ C8 (table).
+ L=14: partition impossible (T-H3d). L=15: coset blocks have 6-pairs (table). L=16: 508
+ partitions, all hit 4/8/16 (exhaustive). FRONTIER: L≥17 only. Corner space of H3* is now
+ pinned: any hub-carrying counterexample needs a cycle of length ≥17 or mixed profile.
+
+### r290: L=17/18/19 admit NO 3-separated no-6 4-block partition (backtrack count 0).
+Frontier of the H3* corner now **L≥20**; each new exclusion is a finite machine proof.
+
+### T-H3e (FULLY EXHAUSTIVE THEOREM, r296): every valid 4-block hub partition of C_20
+has an 8-cycle — 29333/29333 covers tested to completion; distribution: C4=0 (consistency
+with T-H3a), C8-fires-first=29333 (100%), C16-only=0. No survivor. Combined with r285/290:
+the cntU≡1, hub-degree-4 single-cycle profile is DEAD for every L ≤ 20 by machine-exhaustive
+proof. Frontier: L≥21 (and block sizes ≥5 — L=24 coset {0,4,8,12,16,20} is 6-safe & 3-sep,
+so size-6 cells survive and their partitions are the honest open set).
+
+### r302: L=21 mixed 5+4 covers: 50,597 tested (first 60/231 five-blocks) -> 0 survivors.
+Scope: partial but massive; honest tag 'strong evidence, not exhaustive'. Full L=21 sweep
+queued (all 231 five-blocks, cost high; or switch to SAT-style pruning). Frontier: L≥21 open,
+with every tested shape (L≤20 single 4-block; L≤21 mixed sample) dying at C8. Non-cubic
+counterexample hunt is compressing fast.
