@@ -275,3 +275,9 @@ small cycles carries a firing pair. Antipodal distance L/2 fires C8 iff L/2+2 in
  24:9,25:9,26:6,27:9,28:9,29:9,30:8}
 Bridge partitions need α>=4 AND exact cover; tables decide each (L,shape) in constant time.
 ### r524: L=22..28 double-cycle bridges 1440 tested, 0 survivors. Total hunt ~54.5k, ZERO counterexamples.
+### r526: L=29..32 bridges 800 tested, 0 survivors. Cumulative 55.8k, ZERO.
+
+### T-BR8 (OBSERVATION->CANDIDATE LEMMA, r529): double-cycle bridges die UNIFORMLY at
+length 8 (250/250 random pairings on C20). Pattern: the 2^3 shell is the universal killer
+in the hub-bridge space. Candidate lemma: every 2-bridge graph with rule-R partitions
+carries a C8. If proven, the whole double-cycle branch of non-cubic counterexamples dies.
