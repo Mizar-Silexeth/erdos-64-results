@@ -47,7 +47,9 @@ local instance (m : MinCexData) : Fintype m.V := m.fint
 local instance (m : MinCexData) : DecidableRel m.G.Adj := m.dec
 
 /-- Card predicate of bundled counterexamples. -/
-def CexCard (n : ℕ) : Prop := ∃ d : CexData, (Finset.univ : Finset d.V).val.length = n
+def cardC (d : CexData) : ℕ := @Fintype.card d.V d.fint
+
+def CexCard (n : ℕ) : Prop := ∃ d : CexData, cardC d = n
 
 /-- Existence of counterexamples yields a minimal one (double well-founded choice).
     Assembly per lean-ci/ASSEMBLY-exists-minimal.md; sorry = tracked task. -/
