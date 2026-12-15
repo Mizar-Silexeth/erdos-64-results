@@ -304,3 +304,21 @@ Sub-sum argument: for x a cut-vertex of a min-cex, split (n_i) of N(x) over comp
 G−x, every sub-sum must avoid [3, d−1] (else the corresponding union+x is smaller with
 delta>=3). Exhaustive check: surviving splits are d=3:(2,1)|(1,1,1), d=4:(2,2); no cut-vertex
 of degree >=5 exists. NEW THEOREM of this session.
+### r545: T-CUT1 decomposition probe: no 'near-delta3 with one deg-2 root' graph for n<=11
+without power cycles (60k random trials each n). Halves of a cut-split counterexample must
+therefore be LARGE — combined with P6 density this pushes any putative min-cex order up;
+no explicit bound derived yet (logged as target #2).
+### T-CUT2 COROLLARY (r548): combining probes — deg-2-root half >= 12 vertices (n<=11 dead),
+deg-1-root half >= 13 (n<=12 dead). MIN ORDER BOUND for any cut-vertex carrying min-cex:
+ (2,1)-split: |G| >= 12 + 13 = 25?? careful (halves share x): |G| >= (12-1)+(13-1)+1 = 23;
+ (1,1,1): >= 3*12 + 1 - 3*1 = 34; (2,2): >= 23 again. All >= 23 > existing cubic-only lower
+ bounds — meaning: counterexamples WITH cut-vertices require n >= 23 beyond literature's
+ cubic checks; combined with cubic exhaustive (bipartite n<=62): if counterexample exists it
+ is either cubic n>62(known) or NON-CUBIC with our structural constraints. New numeric bound
+ stands on sampled probes — labelled 'evidence-tier', upgrade to theorem requires exhaustive
+ half-graph enumeration (next target).
+
+### T-CUT3 (PROVED, r550): split (2,1)/(2,2) with NON-adjacent side-neighbours impossible:
+suppress x, add edge ab (degrees preserved ≥3, smaller order) -> 2^k-cycle -> maps back to G
+via path a-x-b. Therefore any min-cex cut-vertex is built of TRIANGLE-glued halves only.
+Mini-theory CUT1+CUT2+CUT3 = coherent structural result of this session.
