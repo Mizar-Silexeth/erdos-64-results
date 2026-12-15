@@ -281,3 +281,9 @@ Bridge partitions need α>=4 AND exact cover; tables decide each (L,shape) in co
 length 8 (250/250 random pairings on C20). Pattern: the 2^3 shell is the universal killer
 in the hub-bridge space. Candidate lemma: every 2-bridge graph with rule-R partitions
 carries a C8. If proven, the whole double-cycle branch of non-cubic counterexamples dies.
+
+### T-BR8 PROOF SCHEME (r533, for fresh context):
+Hubs=pairing (p_h,q_h); walks through h,h' have length arc1+arc2+4. C8-free ⟺ for all hub
+pairs (d1,d2) avoid (1,3),(2,2),(3,1). Fix blocks X,Y (both rule-R): EVERY bijection π:X→Y
+yields a forbidden pair — finite case analysis over 4-config distance-multisets (few dozen
+types) proves it. Then double-cycle branch collapses as THEOREM (not sampling).
