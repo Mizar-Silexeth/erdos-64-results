@@ -322,3 +322,7 @@ deg-1-root half >= 13 (n<=12 dead). MIN ORDER BOUND for any cut-vertex carrying 
 suppress x, add edge ab (degrees preserved ≥3, smaller order) -> 2^k-cycle -> maps back to G
 via path a-x-b. Therefore any min-cex cut-vertex is built of TRIANGLE-glued halves only.
 Mini-theory CUT1+CUT2+CUT3 = coherent structural result of this session.
+
+### CUT FRONTIER (r551): remaining open form = TRIANGLE-CHAIN (both attaching sides have
+adjacent x-neighbours; deg-4 attachments per CUT1). Task #3: extend SIDE-CYCLE to deg-4
+triangle-attachments -> would prove 'min-cex is 2-connected' outright.
