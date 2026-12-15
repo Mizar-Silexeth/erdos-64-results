@@ -269,3 +269,8 @@ small cycles carries a firing pair. Antipodal distance L/2 fires C8 iff L/2+2 in
   L=39: [3, 4, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 18, 19]
   KEY: |allowed| grows ~ L/2-4; C4/C8/C16-firing removes {2,6,14...}∪{L-2,L-6,L-14}.
   ANTIPODAL NOTE: distance L/2 allowed iff L/2+2 not power+... ⟺ L∉{4,12,28}.
+
+### ALPHA TABLE (rule-R exact, r522): max all-allowed-distance subset of C_L, L=6..30:
+{6:2,7:2,8:4,9:3,10:2,11:4,12:6,13:5,14:4,15:4,16:8,17:5,18:4,19:6,20:9,21:7,22:4,23:8,
+ 24:9,25:9,26:6,27:9,28:9,29:9,30:8}
+Bridge partitions need α>=4 AND exact cover; tables decide each (L,shape) in constant time.
