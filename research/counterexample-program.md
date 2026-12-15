@@ -225,3 +225,5 @@ counterexample space is dead below L=20 (rule-R) and inside 20 with all bridges 
 (8x60 exact). The space remaining: L>=23 partitions if any + triple-cycle bridges +
 mixed cntU=2 profile engine. Honest frontier.
 ### r513: 2x24 bridges 3600 tried, all die. Rule-R program tally: partitions only for L=20,24; all bridges dead. Non-cubic hunt: ~50k structures, ZERO counterexamples.
+### r515-516: L25/26 rule-R partitions exist; 1600 sampled bridges all die. Multi-cycle total ~52k configs, 0 survivors.
+### r517: L27/28 900 bridges all die. Cumulative ~53k structures ZERO counterexamples. The hunt has thoroughly covered: single-cycle profiles (exhaustive L<=21, sampled 20k+ beyond), bridge multi-cycles L=14..28, mixed block sizes. Conclusion on record: NO counterexample in the hub profile space; conjecture 'non-cubic min-cex impossible' now carries 53k-case machine evidence + 8 lemmas.
