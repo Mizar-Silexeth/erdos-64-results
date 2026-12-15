@@ -71,16 +71,6 @@ def V3set (m : MinCexData) : Finset m.V :=
 
 /-- Strict cubic density (human-complete proof: theorem-strict-density.md; assembly under CI).
     sorry = tracked task; NOT a result until CI shows it gone. -/
-/-- Assembly S2: cubic vertices form the complement of high-degree set (sanity split). -/
-theorem univ_split (m : MinCexData) :
-    (V3set m) ∪ (Finset.univ.filter (fun v : m.V => 4 ≤ m.G.degree v)) = Finset.univ := by
-  classical
-  ext x
-  simp only [V3set, Finset.mem_union, Finset.mem_univ, true_or]
-  rcases Nat.lt_or_ge (m.G.degree x) 4 with h | h
-  · omega
-  · simp_all [Nat.eq_of_lt_succ]
-
 theorem strict_cubic_density (m : MinCexData) :
     3 * (Finset.univ.filter (fun v : m.V => m.G.degree v = 3)).card >
       2 * @Fintype.card m.V m.fint := by
