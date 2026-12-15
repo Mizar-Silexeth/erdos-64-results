@@ -93,3 +93,13 @@ VERIFIED NEW RESULTS (all machine-backed):
 VOIDED (honesty ledger): r273 mixed-sampler results (instrument conflict), kept as method note.
 NAMED OPEN TARGETS: (i) H3 full proof — open corner = distance-6-free cross-arc-free partitions
 (only surviving shape of the cntU≡1 profile); (ii) ManyC4 proof; (iii) mixed-cntU engine v3.
+
+### r276 SELF-RETRACTION (correction #6 of session): ManyC4 as stated is FALSE
+Pure-cubic counterexample (j=0, cntU≡0) satisfies P6 strict density automatically
+(3n > 2n) and has NO vertex with cntU=2 — so "every min-cex has a cubic vertex touching
+two V4+" is unprovable via that loophole. CORRECT live conjecture (H3*):
+  "no counterexample with V4+ ≠ ∅ realizes the cntU ≡ 1 profile."
+Equivalently: hubs force either a cntU=2 vertex or (by H3*) are impossible. Evidence:
+H3 single-cycle exhaustive 613/613 + two-cycle first pass + T-H3a/T-H3b. The CI-side
+ManyC4 definition (#26) stays as a DEFINITION (harmless) but its comment header must be
+read with this correction. Ledger honesty maintained: this catch kills our own claim #6.
