@@ -335,3 +335,4 @@ edge has path-lengths 3,7 (creates 4,8). Surviving cut-form needs NON-CUBIC bloc
 killed by L<=21 hub-profile exhaustive results. Loop closing toward 2-connectivity theorem.
 ### r563: L=33/34 rule-R: 2 partitions each, ALL bridges die (cells 28k/31k). Hunt ~72k, ZERO.
 ### r565: L=35: no 4-block partition (cells 9765, pure-4 fails); L=36: 2 partitions, bridges ALL die. Hunt ~73k ZERO.
+### r568: L=37/38 pure-4-block rule-R partitions: NONE in budget. Frontier: pure-4 band sparse above 36 (L mod 4 kills).
