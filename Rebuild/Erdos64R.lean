@@ -61,7 +61,7 @@ theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := b
   obtain ⟨m, hm⟩ : ∃ m, cardC m = _ := Nat.find_spec hP
   refine ⟨⟨m.V, m.fint, m.G, m.dec, m.cex, ?_⟩⟩
   intro W hw' H hd hlt hW
-  rw [← hm] at hlt
+  rw [hm] at hlt
   exact Nat.find_min hP ⟨⟨W, hw', H, hd, hW⟩, rfl⟩ hlt
 
 /-- Strict cubic density (human-complete proof: theorem-strict-density.md; assembly under CI).
