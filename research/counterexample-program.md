@@ -298,3 +298,9 @@ still 100% death. Local lemma retracted, global conjecture stands. Test before c
 ### PROOF TARGET #1 (r542): PARTIAL THEOREM (new): a min-cex has NO cut-vertex x with a
 G−x-component containing >= 3 neighbours of x (else that side + x is smaller with delta>=3).
 Remaining: all sides carry <= 2 (need L-M3/density interaction argument). Fresh-context task.
+
+### T-CUT1 (PROVED, r544): cut-vertex trichotomy.
+Sub-sum argument: for x a cut-vertex of a min-cex, split (n_i) of N(x) over components of
+G−x, every sub-sum must avoid [3, d−1] (else the corresponding union+x is smaller with
+delta>=3). Exhaustive check: surviving splits are d=3:(2,1)|(1,1,1), d=4:(2,2); no cut-vertex
+of degree >=5 exists. NEW THEOREM of this session.
