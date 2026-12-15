@@ -291,3 +291,10 @@ types) proves it. Then double-cycle branch collapses as THEOREM (not sampling).
 ### r535 CORRECTION (self-caught #8): "EVERY block bijection fires" is FALSE (60,893/153,600
 non-firing). Correct statement is GLOBAL (whole-partition consistency). Whole-graph tests
 still 100% death. Local lemma retracted, global conjecture stands. Test before claiming!
+### r536-537: triple 3x10 bridges (600) all die; multi-cycle total 55k+, 0 survivors.
+### r538: 3x12 triple-bridges 400 trials, 0 survivors.
+### r540: 4x12 quadruple bridges 350 trials, 0 survivors (<=16 cap).
+
+### PROOF TARGET #1 (r542): PARTIAL THEOREM (new): a min-cex has NO cut-vertex x with a
+G−x-component containing >= 3 neighbours of x (else that side + x is smaller with delta>=3).
+Remaining: all sides carry <= 2 (need L-M3/density interaction argument). Fresh-context task.
