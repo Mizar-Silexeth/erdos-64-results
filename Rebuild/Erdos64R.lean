@@ -57,7 +57,6 @@ theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := b
   obtain ⟨c⟩ := h
   have hP : ∃ n, CexCard n := ⟨_, c, rfl⟩
   obtain ⟨w, hw⟩ := Nat.find_spec hP
-  show (∃ d : CexData, @Fintype.card d.V d.fint = Nat.find hP) from hw
   obtain ⟨m, hm⟩ := hw
   refine ⟨⟨m.V, m.fint, m.G, m.dec, m.cex, ?_⟩⟩
   intro W hw' H hd hlt hW
@@ -73,7 +72,7 @@ theorem strict_cubic_density (m : MinCexData) :
 
 /-- C4-FORCING (new theorem; sampling 742/750 deaths at C4; human proof:
     counterexample-program.md C4-LEMMMA): some cubic vertex touches two V4+ vertices. -/
-def ManyC4 {V : Type} [Fintype V] [DecidableRel G.Adj] (G : SimpleGraph V) : Prop :=
+def ManyC4 {V : Type} [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj] : Prop :=
   ∃ v : V, G.degree v = 3 ∧ (Finset.univ.filter (fun u => G.Adj v u ∧ 4 ≤ G.degree u)).card ≥ 2
 
 end Erdos64R
