@@ -326,3 +326,6 @@ Mini-theory CUT1+CUT2+CUT3 = coherent structural result of this session.
 ### CUT FRONTIER (r551): remaining open form = TRIANGLE-CHAIN (both attaching sides have
 adjacent x-neighbours; deg-4 attachments per CUT1). Task #3: extend SIDE-CYCLE to deg-4
 triangle-attachments -> would prove 'min-cex is 2-connected' outright.
+
+### ALPHA rows extended (r554): L=33..36 all alpha=8.
+### r556: rule-R with 4/5/6-blocks: L22 no partition; L23/25/26 partitions found, ALL bridges die. Hunt total ~70k, ZERO.
