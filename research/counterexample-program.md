@@ -166,3 +166,11 @@ ALL 195,405 valid covers tested, zero power-free survivors. Combined with T-H3e 
 {4,8,16}-cycle for every configuration with L ≤ 21 (all cell sizes and mixes tested).**
 Remaining open: L≥22 single-cycle mixes (5+5+…/6-blocks) and the multi-cycle gluing case.
 The non-cubic counterexample hunt's frontier is now an explicit, shrinking finite set.
+
+### L=24 row (r472): 4-cells=1404 5-cells=1176 6-cells=372; first 6-block appearances (max 3-sep set size grows). Table program continues row-by-row.
+### L=25 row (r473): 4-cells=1850 5-cells=1755.
+### L=26 row (r474): 4-cells=2405 5-cells=2600.
+### r476: L=24 4-block covers: 300 tested, 0 survivors (sampled).
+### r479: L=24 sweep 20,000 covers, 0 survivors (capped sample; frontier holds).
+### L=27 row: 4-cells above (r480).
+### L=28 row: 4-cells above (r481).
