@@ -274,3 +274,4 @@ small cycles carries a firing pair. Antipodal distance L/2 fires C8 iff L/2+2 in
 {6:2,7:2,8:4,9:3,10:2,11:4,12:6,13:5,14:4,15:4,16:8,17:5,18:4,19:6,20:9,21:7,22:4,23:8,
  24:9,25:9,26:6,27:9,28:9,29:9,30:8}
 Bridge partitions need α>=4 AND exact cover; tables decide each (L,shape) in constant time.
+### r524: L=22..28 double-cycle bridges 1440 tested, 0 survivors. Total hunt ~54.5k, ZERO counterexamples.
