@@ -178,3 +178,5 @@ The non-cubic counterexample hunt's frontier is now an explicit, shrinking finit
 ### r485: L=26 (5x2+4x4) 250 covers, 0 survivors.
 ### r486: L=27 (5x3+4x3) 200 covers, 0 survivors.
 ### r487: L=28 (5x4+4x2) 150 covers, 0 survivors. Hunt tally: 25k+ covers, 0 survivors.
+### r489: L=29 (5x5+4) 100 covers, 0 survivors.
+### r490: L=30 (5-block shapes) 150 covers, 0 survivors. Cumulative hunt: ~38,000 covers/structures, ZERO counterexamples across L<=30 single-cycle hub profiles.
