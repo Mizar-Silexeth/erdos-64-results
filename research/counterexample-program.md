@@ -174,3 +174,7 @@ The non-cubic counterexample hunt's frontier is now an explicit, shrinking finit
 ### r479: L=24 sweep 20,000 covers, 0 survivors (capped sample; frontier holds).
 ### L=27 row: 4-cells above (r480).
 ### L=28 row: 4-cells above (r481).
+### r483: L=25 (five 5-blocks) 1500 covers, 0 survivors.
+### r485: L=26 (5x2+4x4) 250 covers, 0 survivors.
+### r486: L=27 (5x3+4x3) 200 covers, 0 survivors.
+### r487: L=28 (5x4+4x2) 150 covers, 0 survivors. Hunt tally: 25k+ covers, 0 survivors.
