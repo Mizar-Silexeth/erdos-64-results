@@ -58,8 +58,7 @@ theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := b
   classical
   obtain ⟨c⟩ := h
   have hP : ∃ n, CexCard n := ⟨_, c, rfl⟩
-  obtain ⟨w, hw⟩ := Nat.find_spec hP
-  rcases hw with ⟨m, hm⟩
+  obtain ⟨m, hm⟩ : ∃ m, cardC m = _ := Nat.find_spec hP
   refine ⟨⟨m.V, m.fint, m.G, m.dec, m.cex, ?_⟩⟩
   intro W hw' H hd hlt hW
   rw [← hm] at hlt
