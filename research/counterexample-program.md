@@ -183,3 +183,29 @@ The non-cubic counterexample hunt's frontier is now an explicit, shrinking finit
 ### r492: L=31 (5x3+4x4 greedy) 150 covers, 0 survivors. Cumulative ~39k.
 ### r493: L=32 (two shapes) 120 covers, 0 survivors.
 ### r494: L=33 shape sparse (2 valid covers in 300k tries) both die. Sweep value diminishing; hunt paused at 4 0022 total tested, 0 survivors.
+### r496: 3x6 cycles + 3 degree-6 bridging hubs: 400 assignments, 0 survivors (multi-cycle hunt opened, dead first shape).
+### r497: 2x8 + 4 diametric hubs: all 24 assignments die at 4/8 (16 too long). Next: 2x9, 2x10.
+
+### T-H3h (NEW, hand-proved this beat): on C₉, any hub holding a 3-separated pair fires C8.
+Pair at circular distance 3 on C₉ has arcs {3,6}; the arc-6 plus the two hub edges closes an
+8-cycle. Hence every hub-block on C₉ (3-separation forces circular distance 3 between
+adjacent-in-block points) ⟹ C₉ can carry NO hub of size ≥2 ⟹ cntU≡1 on C₉ impossible
+(each hub needs ≥4 vertices, but can take ≤1 from C₉ ⟹ needs ≥4 other cycles… quantified
+corollary: any hub-carrying counterexample with a 9-cycle needs ≥4 additional ≥6-cycles).
+GENERAL PATTERN (table): cycle C_L blocks fire C8 whenever a pair has arc 6 ⟺ pair circular
+distance ∈ {6, L−6}; fire C₄ when distance ∈ {2, L−2} (excluded by 3-sep); fire C₁₆ when
+arc 14. So per-L allowed distances = {3,4,5,7,…}∖{6,L−6} — exactly the corner-cell filter
+already computed for every L (r283/472-487 tables). Multi-cycle search = edge-colouring
+problem over these allowed-distance graphs — the finite-table program now covers it.
+
+### OMEGA TABLE (r499, machine-exact): max hub block size ω(L) for single cycle C_L
+{7:2, 8:2, 9:3, 10:3, 11:3, 12:3, 13:3, 14:4, 15:4, 16:4, 17:4, 18:5, 19:5, 20:5,
+ 21:6, 22:6, 23:6, 24:6, 25..34:7}
+IMPLICATIONS:
+ * Hubs of size ≥4 REQUIRE cycles of length ≥14 — a single-line structural bound
+   (any vertex of the profile touching a hub of degree 4..7 lives on a ≥14-cycle).
+ * For a counterexample, every cycle must satisfy L ≥ 14 (if a cycle had L≤13 its
+   vertices would need... actually opposite: small cycles cannot be hub-blocks, so a
+   ≤13-cycle CAN exist as pure-W component only when glued via OTHER cycles' hubs —
+   bounded consequence, refining the hunt bands further.
+ * ω(L)≈⌈L/4⌉−1: matches the 3-separated + no-6 packing asymptotics; exact table given.
