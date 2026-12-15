@@ -287,3 +287,7 @@ Hubs=pairing (p_h,q_h); walks through h,h' have length arc1+arc2+4. C8-free ⟺ 
 pairs (d1,d2) avoid (1,3),(2,2),(3,1). Fix blocks X,Y (both rule-R): EVERY bijection π:X→Y
 yields a forbidden pair — finite case analysis over 4-config distance-multisets (few dozen
 types) proves it. Then double-cycle branch collapses as THEOREM (not sampling).
+
+### r535 CORRECTION (self-caught #8): "EVERY block bijection fires" is FALSE (60,893/153,600
+non-firing). Correct statement is GLOBAL (whole-partition consistency). Whole-graph tests
+still 100% death. Local lemma retracted, global conjecture stands. Test before claiming!
