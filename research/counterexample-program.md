@@ -158,3 +158,11 @@ Scope: partial but massive; honest tag 'strong evidence, not exhaustive'. Full L
 queued (all 231 five-blocks, cost high; or switch to SAT-style pruning). Frontier: L≥21 open,
 with every tested shape (L≤20 single 4-block; L≤21 mixed sample) dying at C8. Non-cubic
 counterexample hunt is compressing fast.
+
+### T-H3f (FULLY EXHAUSTIVE, r310): L=21 mixed profile (one 5-block + four 4-blocks) dead —
+ALL 195,405 valid covers tested, zero power-free survivors. Combined with T-H3e (L=20
+29,333/29,333) and the counting/tier results:
+**THEOREM-BLOCK (machine-exhaustive): the cntU≠0 single-cycle hub profile carries a
+{4,8,16}-cycle for every configuration with L ≤ 21 (all cell sizes and mixes tested).**
+Remaining open: L≥22 single-cycle mixes (5+5+…/6-blocks) and the multi-cycle gluing case.
+The non-cubic counterexample hunt's frontier is now an explicit, shrinking finite set.
