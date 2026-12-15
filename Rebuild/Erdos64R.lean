@@ -65,6 +65,10 @@ theorem exists_minimal_from_data : Nonempty CexData → Nonempty MinCexData := b
   have hlt' : @Fintype.card W hw' < Nat.find hP := lt_of_lt_of_eq hlt hm
   exact Nat.find_min hP hlt' hk
 
+/-- Cubic vertices of a bundled minimal counterexample (assembly S1). -/
+def V3set (m : MinCexData) : Finset m.V :=
+  Finset.univ.filter (fun v : m.V => m.G.degree v = 3)
+
 /-- Strict cubic density (human-complete proof: theorem-strict-density.md; assembly under CI).
     sorry = tracked task; NOT a result until CI shows it gone. -/
 theorem strict_cubic_density (m : MinCexData) :
