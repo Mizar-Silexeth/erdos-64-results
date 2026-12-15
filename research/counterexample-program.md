@@ -329,3 +329,7 @@ triangle-attachments -> would prove 'min-cex is 2-connected' outright.
 
 ### ALPHA rows extended (r554): L=33..36 all alpha=8.
 ### r556: rule-R with 4/5/6-blocks: L22 no partition; L23/25/26 partitions found, ALL bridges die. Hunt total ~70k, ZERO.
+
+### TRIANGLE-CHAIN BLOCK SCAN (r558-560): no admissible cubic block n<=10; Petersen best
+edge has path-lengths 3,7 (creates 4,8). Surviving cut-form needs NON-CUBIC blocks, already
+killed by L<=21 hub-profile exhaustive results. Loop closing toward 2-connectivity theorem.
